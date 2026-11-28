@@ -17,7 +17,7 @@ flowchart LR
   SENT -->|yes| SCRUB["Sentry errors only; beforeSend drops request, user, breadcrumbs, extra, frame vars; strips query and hash"]
   SENT -->|no| NOOP["nothing sent"]
   PUSH["push or PR to main"] --> CI["CI: lint, typecheck, vitest incl. no-contact-details guard, build"]
-  PUSH -.->|"Git link names old repo, push does not deploy [ต้องยืนยัน]"| DEPLOY["Vercel project, deployed by coordinator, not gated by CI"]
+  PUSH -.->|"Vercel Git link deploys push to main (verified 2026-11-28)"| DEPLOY["Vercel project benz-portfolio, not gated by CI"]
 ```
 
 Sources: `src/app/page.tsx`, `src/app/layout.tsx`, `src/instrumentation.ts`, `src/instrumentation-client.ts`, `src/lib/sentry.ts`, `tests/no-contact-details.test.ts`, `tests/contact-scan.ts`, `.github/workflows/ci.yml`, `PRODUCT.md`
@@ -27,7 +27,7 @@ Sources: `src/app/page.tsx`, `src/app/layout.tsx`, `src/instrumentation.ts`, `sr
 - ไม่มี API route, ไม่มี form, ไม่มี storage; ข้อมูลทั้งหมดเป็นข้อความในไฟล์ `page.tsx`
 - เบอร์โทรและอีเมลถูกถอดออกแล้ว (ตัวทดสอบ `no-contact-details` ล้มถ้ากลับมา); git history เก่ายังมีอยู่ตามการตัดสินใจของ owner ใน PRODUCT.md
 - การ์ด Phone / Email ในหน้าแสดงข้อความ "Via LinkedIn message" (ไม่มีเบอร์หรืออีเมลจริง) แต่โค้ดปัจจุบันยังแสดง LINE ID ของบุคคลนั้นอยู่ 2 จุด (ส่วนติดต่อและท้ายหน้า, `src/app/page.tsx`) ตรงกับที่ PRODUCT.md บอกว่ายังมี handle ของแอปส่งข้อความบนหน้า ค่าจริงไม่คัดลอกมาที่นี่
-- เว็บจริงตาม PRODUCT.md (2026-10-23) ยังเป็น build ปี 2025 ที่ยังแสดงเบอร์และอีเมล; สถานะ deploy วันนี้ [ต้องยืนยัน]
+- Vercel Git link ของโปรเจกต์ `benz-portfolio` ชี้ repo นี้ branch production `main` (ตรวจผ่าน Vercel API 2026-11-28) push ไป main จึง deploy; production = `0acc16f` ส่วน main HEAD `5301293` ล้ำหน้าเฉพาะ commit ใน `docs/` (PRODUCT.md 2026-10-23 ที่ว่าเว็บจริงเป็น build ปี 2025 ล้าสมัยแล้ว)
 
 ## To-Be (PRODUCT.md §Personal data และ §Live URL and deploy state)
 
@@ -37,7 +37,7 @@ flowchart LR
   PAGE --> BTN["Contact buttons"]
   BTN --> LI["LinkedIn profile"]
   CI["CI incl. no-contact-details guard"] --> MAIN["main branch"]
-  MAIN --> DEPLOY["owner decision 2026-10-23: strip contact details, then deploy green main"]
+  MAIN --> DEPLOY["owner decision 2026-10-23: strip contact details (done), push to main deploys via Vercel Git (verified 2026-11-28)"]
   DEPLOY --> LIVE["live site runs the stripped build"]
 ```
 
@@ -48,10 +48,9 @@ Sources: `PRODUCT.md` §Personal data (owner decision 2026-10-23: strip, then de
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
 | G1 | main ไม่มีเบอร์/อีเมลแล้ว → เหมือนเดิม (strip) | done | claude | `tests/no-contact-details.test.ts`, `PRODUCT.md` §Personal data |
-| G2 | เว็บจริงยังเป็น build ปี 2025 ที่แสดงเบอร์และอีเมล และ push ไป main ไม่ deploy → deploy green main (D9a) | todo | owner | `PRODUCT.md` §Live URL and deploy state [ต้องยืนยัน] |
+| G2 | เว็บจริงยังเป็น build ปี 2025 ที่แสดงเบอร์และอีเมล และ push ไป main ไม่ deploy → deploy green main (D9a) | done | owner | `PRODUCT.md` §Live URL and deploy state; Vercel API 2026-11-28: project `benz-portfolio` Git link → `bookchaowalit-website/portfolio-hr-web`, production branch `main` |
 | G3 | โค้ดยังแสดง LINE ID ของบุคคลที่สามบนหน้า (ยืนยันจาก `src/app/page.tsx`) → owner ตัดสินว่าจะคงหรือเอาออก | decide | owner | `src/app/page.tsx`, `PRODUCT.md` §Personal data |
 
 ## Open questions
 
-- deploy ตามการตัดสินใจ 2026-10-23 เกิดขึ้นแล้วหรือยัง (ตรวจเว็บจริง)
 - ต้องการให้หน้านี้แสดงข้อมูลของบุคคลที่สามต่อไปหรือไม่ เมื่อเจ้าตัวไม่ได้เป็นลูกค้าที่บันทึกไว้ใน repo
