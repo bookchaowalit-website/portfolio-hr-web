@@ -37,10 +37,7 @@ still shown on the page; it is neither a phone number nor an email and was outsi
 ## Live URL and deploy state
 
 - Vercel project `benz-portfolio` (domain https://benz-portfolio.bookchaowalit.com, HTTP 200 on 2026-10-23).
-- Last production deployment: 2025-08-30, source `import`, commit e3c9c8b. Its Git link names the old repository
-  `bookchaowalit/hr-portfolio`, so a push to `main` does not deploy. The live site still runs that 2025 build (older
-  Next.js, no Sentry, and still showing the phone number and email addresses). The owner decided to strip the contact
-  details and then deploy; the coordinator deploys the green `main` under D9a when the Vercel deployment quota resets.
+- The Vercel project `benz-portfolio` is Git-linked to this repository, production branch `main`: a push to `main` starts a production deploy. Verified 2026-11-28 via the Vercel API: production was at commit `0acc16f` (deployed via Vercel Git). CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `portfolio-hr-web`, org `personal-yu0`).
 
 ## Boundaries
