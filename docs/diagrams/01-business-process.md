@@ -17,7 +17,7 @@ flowchart LR
   SENT -->|yes| SCRUB["Sentry errors only; beforeSend drops request, user, breadcrumbs, extra, frame vars; strips query and hash"]
   SENT -->|no| NOOP["nothing sent"]
   PUSH["push or PR to main"] --> CI["CI: lint, typecheck, vitest incl. no-contact-details guard, build"]
-  PUSH -.->|"Vercel Git link deploys push to main (verified 2026-11-28)"| DEPLOY["Vercel project benz-portfolio, not gated by CI"]
+  PUSH -.->|"Vercel Git link builds each push to main, production updates when the build succeeds (verified 2026-11-28)"| DEPLOY["Vercel project benz-portfolio, not gated by CI"]
 ```
 
 Sources: `src/app/page.tsx`, `src/app/layout.tsx`, `src/instrumentation.ts`, `src/instrumentation-client.ts`, `src/lib/sentry.ts`, `tests/no-contact-details.test.ts`, `tests/contact-scan.ts`, `.github/workflows/ci.yml`, `PRODUCT.md`
