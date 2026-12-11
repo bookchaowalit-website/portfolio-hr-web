@@ -47,7 +47,7 @@ export default function Portfolio() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-cyan-50">
+    <main id="main" className="min-h-screen bg-gradient-to-br from-slate-50 to-cyan-50">
       {/* Hero Section */}
       <section className="relative py-16 lg:py-20 px-4 lg:px-6">
         <div className="max-w-6xl mx-auto">
@@ -55,7 +55,7 @@ export default function Portfolio() {
             <div className="flex-shrink-0">
               <Avatar className="w-32 h-32 lg:w-48 lg:h-48 border-4 border-white shadow-xl">
                 <AvatarImage src="/profile.webp" alt="Nattayaporn Morprakop" className="object-cover" />
-                <AvatarFallback className="text-2xl lg:text-4xl font-bold text-white" style={{background: 'linear-gradient(to right, #0ea5bf, #0891b2)'}}>
+                <AvatarFallback className="text-2xl lg:text-4xl font-bold text-white" style={{background: 'linear-gradient(to right, #0e7490, #0891b2)'}}>
                   NM
                 </AvatarFallback>
               </Avatar>
@@ -64,7 +64,7 @@ export default function Portfolio() {
             <div className="flex-1 text-center lg:text-left space-y-6">
               <div>
                 <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-3 leading-tight">Nattayaporn Morprakop</h1>
-                <h2 className="text-xl lg:text-2xl font-semibold mb-6 leading-relaxed" style={{color: '#0ea5bf'}}>IT Recruitment Consultant</h2>
+                <h2 className="text-xl lg:text-2xl font-semibold mb-6 leading-relaxed" style={{color: '#0e7490'}}>IT Recruitment Consultant</h2>
                 <p className="text-lg lg:text-xl text-gray-700 max-w-2xl leading-relaxed font-medium">
                   Experienced recruitment professional specializing in IT talent acquisition with a proven track record
                   in connecting top-tier candidates with innovative companies.
@@ -90,7 +90,7 @@ export default function Portfolio() {
                 <Button
                   size="lg"
                   className="hover:opacity-90 w-full sm:w-auto"
-                  style={{backgroundColor: '#0ea5bf'}}
+                  style={{backgroundColor: '#0e7490'}}
                   onClick={() => window.open('https://linkedin.com/in/nattayaporn-morprakop-00744428a', '_blank')}
                 >
                   <Mail className="w-4 h-4 mr-2" />
@@ -116,19 +116,19 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             <div className="text-center">
-              <div className="text-2xl lg:text-3xl font-bold" style={{color: '#0ea5bf'}}>1.9K+</div>
+              <div className="text-2xl lg:text-3xl font-bold" style={{color: '#0e7490'}}>1.9K+</div>
               <div className="text-sm lg:text-base text-gray-600 font-medium">Followers</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl lg:text-3xl font-bold" style={{color: '#0ea5bf'}}>500+</div>
+              <div className="text-2xl lg:text-3xl font-bold" style={{color: '#0e7490'}}>500+</div>
               <div className="text-sm lg:text-base text-gray-600 font-medium">Connections</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl lg:text-3xl font-bold" style={{color: '#0ea5bf'}}>2+</div>
+              <div className="text-2xl lg:text-3xl font-bold" style={{color: '#0e7490'}}>2+</div>
               <div className="text-sm lg:text-base text-gray-600 font-medium">Years Experience</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl lg:text-3xl font-bold" style={{color: '#0ea5bf'}}>3</div>
+              <div className="text-2xl lg:text-3xl font-bold" style={{color: '#0e7490'}}>3</div>
               <div className="text-sm lg:text-base text-gray-600 font-medium">Companies</div>
             </div>
           </div>
@@ -142,7 +142,7 @@ export default function Portfolio() {
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-4 lg:gap-6">
             <Card className="text-center hover:shadow-lg transition-shadow h-fit">
               <CardContent className="pt-6 pb-6">
-                <Phone className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-3" style={{color: '#0ea5bf'}} />
+                <Phone className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-3" style={{color: '#0e7490'}} />
                 <h3 className="font-semibold text-gray-900 mb-2 text-base lg:text-lg">Phone</h3>
                 <p className="text-gray-900 font-semibold text-base lg:text-lg">Via LinkedIn message</p>
               </CardContent>
@@ -150,7 +150,7 @@ export default function Portfolio() {
 
             <Card className="text-center hover:shadow-lg transition-shadow h-fit">
               <CardContent className="pt-6 pb-6">
-                <Mail className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-3" style={{color: '#0ea5bf'}} />
+                <Mail className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-3" style={{color: '#0e7490'}} />
                 <h3 className="font-semibold text-gray-900 mb-2 text-base lg:text-lg">Email</h3>
                 <p className="text-gray-900 font-semibold text-sm lg:text-base">Via LinkedIn message</p>
               </CardContent>
@@ -158,7 +158,7 @@ export default function Portfolio() {
 
             <Card className="text-center hover:shadow-lg transition-shadow h-fit">
               <CardContent className="pt-6 pb-6">
-                <Linkedin className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-3" style={{color: '#0ea5bf'}} />
+                <Linkedin className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-3" style={{color: '#0e7490'}} />
                 <h3 className="font-semibold text-gray-900 mb-2 text-base lg:text-lg">LinkedIn</h3>
                 <p className="text-gray-900 font-semibold text-sm lg:text-base">linkedin.com/in/nattayaporn</p>
               </CardContent>
@@ -166,7 +166,7 @@ export default function Portfolio() {
 
             <Card className="text-center hover:shadow-lg transition-shadow h-fit">
               <CardContent className="pt-6 pb-6">
-                <MapPin className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-3" style={{color: '#0ea5bf'}} />
+                <MapPin className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-3" style={{color: '#0e7490'}} />
                 <h3 className="font-semibold text-gray-900 mb-2 text-base lg:text-lg">Location</h3>
                 <p className="text-gray-900 font-semibold text-base lg:text-lg">Bangkok, Thailand</p>
               </CardContent>
@@ -191,7 +191,7 @@ export default function Portfolio() {
                         </CardTitle>
                         {exp.current && <Badge className="bg-green-100 text-green-800 text-xs">Current</Badge>}
                       </div>
-                      <CardDescription className="text-base lg:text-lg font-semibold" style={{color: '#0ea5bf'}}>
+                      <CardDescription className="text-base lg:text-lg font-semibold" style={{color: '#0e7490'}}>
                         {exp.company}
                       </CardDescription>
                     </div>
@@ -231,12 +231,12 @@ export default function Portfolio() {
               <Card className="hover:shadow-lg transition-shadow">
                 <CardHeader className="pb-4">
                   <div className="flex items-start gap-4">
-                    <GraduationCap className="w-10 h-10 flex-shrink-0 mt-1" style={{color: '#0ea5bf'}} />
+                    <GraduationCap className="w-10 h-10 flex-shrink-0 mt-1" style={{color: '#0e7490'}} />
                     <div className="flex-1">
                       <CardTitle className="text-base lg:text-lg text-gray-900 mb-2 leading-tight">
                         Bachelor&apos;s Degree in Political Science and Government
                       </CardTitle>
-                      <CardDescription className="text-sm lg:text-base font-semibold mb-3" style={{color: '#0ea5bf'}}>
+                      <CardDescription className="text-sm lg:text-base font-semibold mb-3" style={{color: '#0e7490'}}>
                         Srinakharinwirot University
                       </CardDescription>
                       <Badge variant="outline" className="px-2 py-1 text-xs">
@@ -262,7 +262,7 @@ export default function Portfolio() {
                             ? 'bg-green-100 text-green-800'
                             : 'text-white'
                         }`}
-                        style={skill.level !== 'Expert' ? {backgroundColor: '#0ea5bf'} : {}}
+                        style={skill.level !== 'Expert' ? {backgroundColor: '#0e7490'} : {}}
                       >
                         {skill.level}
                       </Badge>
@@ -281,7 +281,7 @@ export default function Portfolio() {
 
 
       {/* Call to Action */}
-      <section className="py-16 lg:py-20 px-4 lg:px-6 text-white" style={{background: 'linear-gradient(to right, #0ea5bf, #0891b2)'}}>
+      <section className="py-16 lg:py-20 px-4 lg:px-6 text-white" style={{background: 'linear-gradient(to right, #0e7490, #0891b2)'}}>
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl lg:text-4xl font-bold mb-6 leading-tight">Let&apos;s Connect</h2>
           <p className="text-lg lg:text-xl mb-8 opacity-90 leading-relaxed max-w-3xl mx-auto">
@@ -297,7 +297,7 @@ export default function Portfolio() {
               size="lg"
               variant="outline"
               className="text-base lg:text-lg px-6 lg:px-8 py-3 bg-transparent text-white border-white hover:bg-white transition-colors font-semibold"
-              onMouseEnter={(e) => e.currentTarget.style.color = '#0ea5bf'}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#0e7490'}
               onMouseLeave={(e) => e.currentTarget.style.color = 'white'}
               onClick={() => window.open('https://linkedin.com/in/nattayaporn-morprakop-00744428a', '_blank')}
             >
@@ -321,7 +321,7 @@ export default function Portfolio() {
 
             {/* About Section */}
             <div className="lg:col-span-1">
-              <h3 className="text-xl font-bold mb-4" style={{color: '#0ea5bf'}}>Nattayaporn Morprakop</h3>
+              <h3 className="text-xl font-bold mb-4" style={{color: '#0e7490'}}>Nattayaporn Morprakop</h3>
               <p className="text-gray-300 leading-relaxed mb-4">
                 Professional IT Recruitment Consultant specializing in connecting top-tier tech talent with innovative companies in Bangkok and beyond.
               </p>
@@ -341,7 +341,7 @@ export default function Portfolio() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-gray-300 hover:text-white transition-colors group"
                 >
-                  <Linkedin className="w-5 h-5 group-hover:scale-110 transition-transform" style={{color: '#0ea5bf'}} />
+                  <Linkedin className="w-5 h-5 group-hover:scale-110 transition-transform" style={{color: '#0e7490'}} />
                   <span className="font-medium text-base">LinkedIn Profile</span>
                 </a>
               </div>
@@ -352,19 +352,19 @@ export default function Portfolio() {
               <h3 className="text-lg font-bold mb-4 text-white">Recruitment Services</h3>
               <div className="space-y-2 text-gray-300">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full" style={{backgroundColor: '#0ea5bf'}}></div>
+                  <div className="w-2 h-2 rounded-full" style={{backgroundColor: '#0e7490'}}></div>
                   <span className="text-sm lg:text-base">IT Talent Acquisition</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full" style={{backgroundColor: '#0ea5bf'}}></div>
+                  <div className="w-2 h-2 rounded-full" style={{backgroundColor: '#0e7490'}}></div>
                   <span className="text-sm lg:text-base">Full Stack Developer Sourcing</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full" style={{backgroundColor: '#0ea5bf'}}></div>
+                  <div className="w-2 h-2 rounded-full" style={{backgroundColor: '#0e7490'}}></div>
                   <span className="text-sm lg:text-base">Technical Interview Coordination</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full" style={{backgroundColor: '#0ea5bf'}}></div>
+                  <div className="w-2 h-2 rounded-full" style={{backgroundColor: '#0e7490'}}></div>
                   <span className="text-sm lg:text-base">Company-Candidate Matching</span>
                 </div>
               </div>
@@ -392,6 +392,6 @@ export default function Portfolio() {
           </div>
         </div>
       </footer>
-    </div>
+    </main>
   );
 }
