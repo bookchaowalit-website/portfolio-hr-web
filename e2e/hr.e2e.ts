@@ -36,6 +36,7 @@ test("the page shows the profile sections in order and the skip link reaches the
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#main$/);
+  await expect(page.locator("#main")).toHaveCount(1);
 });
 
 test("contact: no phone number or email is printed, people are sent to LinkedIn", async ({
@@ -61,9 +62,14 @@ test("the LinkedIn buttons open the profile in a new tab that cannot reach back 
     route.fulfill({ status: 200, contentType: "text/html", body: "<title>stub</title>" }),
   );
   await open(page);
-  for (const name of ["Message on LinkedIn", "View LinkedIn profile"]) {
+  for (const name of [
+    "Contact Me",
+    "LinkedIn Profile",
+    "Message on LinkedIn",
+    "View LinkedIn profile",
+  ]) {
     const opened = context.waitForEvent("page");
-    await page.getByRole("button", { name }).click();
+    await page.getByRole("button", { name, exact: true }).click();
     const popup = await opened;
     await popup.waitForLoadState();
     expect(popup.url()).toBe(LINKEDIN);
@@ -89,4 +95,16 @@ test("security headers, a real 404 page and a way back", async ({ page, request 
   expect(await missing.text()).toContain("Page not found");
   expect(await missing.text()).toContain('href="/"');
   expect(page).toBeTruthy();
+});
+
+// No `clean` check on the address itself: a 404 page answers 404, which that check counts as a problem.
+test.describe("the 404 page in the browser", () => {
+  test.use({ outage: true });
+  test("it renders without errors or sideways scrolling", async ({ page }) => {
+    const answer = await page.goto("/no-such-page");
+    expect(answer?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.locator('a[href="/"]').first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nattayaporn Morprakop");
+  });
 });
