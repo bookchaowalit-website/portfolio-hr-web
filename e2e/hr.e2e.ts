@@ -103,6 +103,8 @@ test.describe("the 404 page in the browser", () => {
     const answer = await page.goto("/no-such-page");
     expect(answer?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator('a[href="/"]').first()).toBeVisible();
+    await page.locator('a[href="/"]').first().click();
+    await expect(page).toHaveURL("/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nattayaporn Morprakop");
   });
 });
