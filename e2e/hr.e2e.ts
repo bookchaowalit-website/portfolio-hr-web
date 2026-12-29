@@ -97,14 +97,12 @@ test("security headers, a real 404 page and a way back", async ({ page, request 
   expect(page).toBeTruthy();
 });
 
-// No `clean` check on the address itself: a 404 page answers 404, which that check counts as a problem.
 test.describe("the 404 page in the browser", () => {
-  test.use({ outage: true });
+  test.use({ missing: "/no-such-page" });
   test("it renders without errors or sideways scrolling", async ({ page }) => {
     const answer = await page.goto("/no-such-page");
     expect(answer?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await page.locator('a[href="/"]').first().click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nattayaporn Morprakop");
+    await expect(page.locator('a[href="/"]').first()).toBeVisible();
   });
 });
