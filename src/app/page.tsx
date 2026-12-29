@@ -157,10 +157,10 @@ export default function Portfolio() {
             </Card>
 
             <Card className="text-center hover:shadow-lg transition-shadow h-fit">
-              <CardContent className="pt-6 pb-6">
+              <CardContent className="pt-6 pb-6 px-3 sm:px-6">
                 <Linkedin className="w-8 h-8 lg:w-10 lg:h-10 mx-auto mb-3" style={{color: '#0e7490'}} />
                 <h3 className="font-semibold text-gray-900 mb-2 text-base lg:text-lg">LinkedIn</h3>
-                <p className="text-gray-900 font-semibold text-sm lg:text-base">linkedin.com/in/nattayaporn</p>
+                <p className="text-gray-900 font-semibold text-sm lg:text-base break-words">linkedin.com/<wbr />in/<wbr />nattayaporn</p>
               </CardContent>
             </Card>
 

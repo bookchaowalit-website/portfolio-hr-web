@@ -108,3 +108,18 @@ test.describe("the 404 page in the browser", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nattayaporn Morprakop");
   });
 });
+
+test("every contact card keeps its text inside the card", async ({ page }) => {
+  await open(page);
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    const cut = await page
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { level: 2, name: "Contact Information" }) })
+      .locator("p")
+      .evaluateAll((texts) =>
+        texts.filter((text) => text.scrollWidth > text.clientWidth).map((text) => text.textContent),
+      );
+    expect(cut, `${width}px`).toEqual([]);
+  }
+});
