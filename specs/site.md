@@ -39,10 +39,10 @@ Tests in `e2e/` run in a browser; `npm test` starts them through `tests/browser-
   - `tests/no-contact-details.test.ts`: "finds Thai and international phone numbers and email addresses in fixture text"
 - **Not caught by a test:** contact details inside an image, and other personal data such as a messaging handle. Review those by hand.
 
-### AC-05 No data collected
+### AC-05 Nothing is asked of the visitor
 
 - **Given / when:** A visitor looks for a way to send data.
-- **Then:** The site has no form and no server route, and asks the visitor for nothing. When a Sentry address is set, the SDK's session reports still carry browser details such as the user agent.
+- **Then:** The site has no form and no server route, and asks the visitor for nothing. With a Sentry address set, errors are reported as AC-10 says.
 - **Checked by:** no automated test yet; look at it by hand before a release.
 - **Not caught by a test:** a form or route added later. Look for one in the review.
 
@@ -76,7 +76,7 @@ Tests in `e2e/` run in a browser; `npm test` starts them through `tests/browser-
   - `e2e/hr.e2e.ts`: "the page shows the profile sections in order and the skip link reaches the content"
 - **Not caught by a test:** reaching and pressing each contact button by keyboard. Do it by hand before a release.
 
-### AC-10 Error reports carry no request or user data
+### AC-10 Request and user fields are removed from error reports
 
 - **Given / when:** The page or the server fails.
 - **Then:** With no Sentry address, reporting is switched off. With one: User, request data, breadcrumbs and extra context are removed from each error, and query strings of addresses in its text are cut. Free text is not searched for personal data. The SDK's own session and delivery reports do not pass this filter. Errors raised inside the SDK itself skip it too. Local variables in exception stack frames are also removed.
@@ -88,7 +88,7 @@ Tests in `e2e/` run in a browser; `npm test` starts them through `tests/browser-
 ### AC-11 Query strings are cut from error reports
 
 - **Given / when:** An error carries an address with a `?` or `#` part.
-- **Then:** Addresses in the message and in stack file names lose their query. A word in free text that is only `?word` or `#word`, with no `=`, stays. A server error keeps the request method and route. Of the contexts only those about the platform (system, runtime, browser, device, app) are kept, unchanged.
+- **Then:** Addresses in the message and in stack file names lose their query (an empty `?` or `#` at the end may stay). A word in free text that is only `?word` or `#word`, with no `=`, stays. A server error keeps the request method and route. Of the contexts only those about the platform (system, runtime, browser, device, app) are kept, unchanged.
 - **Checked by:**
   - `tests/sentry.test.ts`: "drops the request path that captureRequestError adds and strips query strings"
   - `tests/sentry.test.ts`: "strips query strings from URLs in the exception message, frames and debug images"
